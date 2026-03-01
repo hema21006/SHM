@@ -1,0 +1,1427 @@
+/*
+ * Author       : hemavarshini2410651_ssn
+ * Generated on : 01-Mar-2026 19:14:34
+ * Version      : 1.0
+ */
+ application "Smart Hostel Mgt"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Complaint
+		{
+			success message = "Complaint Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Student_complaint
+			(
+				type = picklist	
+				displayname = "Student Complaint"
+				values  = Student.ID
+    			displayformat = [Student_id]
+				sortorder = ascending
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Severeity"
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Description
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Complaint_Type
+			(
+				type = picklist
+				displayname = "Complaint Type"
+				maxchar = 100
+				values = {"Electrical","Washing Machine","Water Purifier","Cleaning"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Comp_Date
+			(
+    			type = date
+				displayname = "Complaint Raise Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Open","In Progress","Resolved"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Fee_Payment
+		{
+			displayname = "Fee Payment"
+			success message = "Fee Payment Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Student
+			(
+				type = picklist	
+				values  = Student.ID
+    			displayformat = [Student_id]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Amount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Payment_Date
+			(
+    			type = date
+				displayname = "Payment Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Payment_Mode
+			(
+				type = picklist
+				displayname = "Payment Mode"
+				maxchar = 100
+				values = {"UPI","Net Banking","Cash"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Paid","Pending"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Room
+		{
+			success message = "Room Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Room_Number
+			(
+				type = number
+				displayname = "Room Number"
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Room No"
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Room_Type
+			(
+				type = picklist
+				displayname = "Room Type"
+				maxchar = 100
+				values = {"Single","Double","Triple"}
+    			description
+    			[
+    				type = tooltip
+    			 	message = "choose room type"
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Capacity
+			(
+				type = number
+				maxchar = 5
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Current_Occupancy
+			(
+				type = number
+				displayname = "Current Occupancy"
+				maxchar = 5
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Availability
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Available","Full"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Student
+		{
+			success message = "Student Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Student_id
+			(
+				type = number
+				displayname = "Student Id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Student_name
+			(
+    			type = text
+				displayname = "Student Name"
+				maxchar = 100
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Department
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Study_year
+			(
+				type = number
+				displayname = "Study Year"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Email
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Phone
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Parent_Phone
+			(
+				type = number
+				displayname = "Parent Phone"
+    			description
+    			[
+    				type = tooltip
+    			 	message = "parent contact"
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Room
+			(
+				type = picklist	
+				values  = Room.ID
+    			displayformat = [Room_Number]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Join_Date
+			(
+    			type = text
+				displayname = "Join Date"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Hostel_Status
+			(
+				type = picklist
+				displayname = "Hostel Status"
+				maxchar = 100
+				values = {"Vacated","Joining hostel"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Students
+		{
+			displayName = "All Students"
+			show all rows from Student    
+			(
+				Student_id as "Student Id"
+				Student_name as "Student Name"
+				Department
+				Study_year as "Study Year"
+				Phone
+				Parent_Phone as "Parent Phone"
+				Address 
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Room
+				Email
+				Join_Date as "Join Date"
+				Hostel_Status as "Hostel Status"
+			)
+		}
+		default list All_Room
+		{
+			displayName = "All Room"
+			show all rows from Room    
+			(
+				Room_Number as "Room Number"
+				Room_Type as "Room Type"
+				Capacity
+				Current_Occupancy as "Current Occupancy"
+				Availability
+			)
+		}
+		default list All_Fee_Payments
+		{
+			displayName = "All Fee Payments"
+			show all rows from Fee_Payment    
+			(
+				Student
+				Amount
+				Payment_Date as "Payment Date"
+				Payment_Mode as "Payment Mode"
+				Status
+			)
+		}
+		default list All_Complaints
+		{
+			displayName = "All Complaints"
+			show all rows from Complaint    
+			(
+				Student_complaint as "Student Complaint"
+				Description
+				Comp_Date as "Complaint Raise Date"
+				Status
+				Complaint_Type as "Complaint Type"
+			)
+		}
+		kanban Details
+		{
+			displayName = "Details"
+			show all rows from Student    
+			(
+				Student_id as "Student Id"
+				Student_name as "Student Name"
+				Department
+				Study_year as "Study Year"
+				Email
+				Phone
+				Parent_Phone as "Parent Phone"
+				Address 
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Room
+				Join_Date as "Join Date"
+				Hostel_Status as "Hostel Status"
+			)
+			options
+			(
+	 			display field = Hostel_Status
+	 		)
+		}
+	}
+	pages
+	{
+		page DashBoard
+		{
+			displayname = "DashBoard"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<search \n\telementName='Search'\n\tpaddingTop = '40px'\n\tpaddingLeft = '80px'\n\tpaddingRight = '80px'\n\tpaddingBottom = '40px'\n\tbgtype = 'none'\n\tbgColor = '#FFFFFF'\n\n\tshape = 'flat'\n\tresultComponent = 'report'\n\tlinkName = 'All_Students'\n\ttarget = 'new-window'\n\tcriteriaString = 'Student_id == input.searchString'\n\tfontFamily = 'default'\n\tappLinkName = 'thisapp'\n\tstyle = '3'\n\tplaceholder = 'Enter value'\n\tdefaultValue = 'Enter the Student ID to search'\n\n>\n<searchbar color=\"#000000\" bgColor=\"#E7E7E7\" fontSize=\"15px\"\n/><searchbutton color=\"#FFFFFF\" bgColor=\"#FFBCC1\" \nfontSize=\"15px\"  /></search>\n</column><column\n   \t\t width='50%'\n   \t>\n\t<panel elementName='Board'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n\t\thAlign = 'right'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n\n\t  value = 'All Open Complaints'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#00D9B1'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t\tcriteria = 'Status == &quot;Open&quot;'\n\t  value = 'thisapp.Complaint.ID.count'\n>\n</text>\n\n</pc>\n</pr>\n</pc><pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '7px'\n\n\tcolor = '#FFFFFF'\n\tbgColor = '#00D9B1'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'ui-1-email-85'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'All_Room'\n\t\tcriteriaString = 'Room_Number == 77'\n\t\n\t\tiszreport = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n\n/>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<board\n    \n\tbgColor = '#FFC1BE'\n        bgColorType = 'solid'\n\tpadding = '0px'\nelementName='Board'\n    layoutType = 'grid'\n        items = '1'\n    appLinkName = 'thisapp'\n    formLinkName = 'Room'\n    rankBy = 'ID'\n    rankOrder = 'highestToLowest'\n    rankAggregate = 'count'\n    limit = '3'\n    groupBy = 'Availability'\n>\n<boardHeader>\n    <pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '14px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '14px'\n\tbgColor = '#FFBCC1'\n\n    borderColor = '#222326'\n    borderWidth = '0px'\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#000000'\n\tsize = '17px'\n\tbold = 'true' \n\ttype = 'Text'\n\n\n\n\n\n\n\n\t  value = 'Course Completion by Department'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</boardHeader>\n<boardLayout\n                paddingRight = '15px'\n                paddingBottom = '14px'\n                paddingLeft = '15px'\n                bgColor = '#FFBCC1'\n                paddingTop = '2px'\n                itemGap = '10px'\n>\n    <pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingLeft = '20px'\n\tpaddingRight = '20px'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n    \tcornerRadius = '12px'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '10px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '10px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n    borderColor = '#222326'\n    borderWidth = '0px'\n\t\twidth = '70%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#000000'\n\tsize = '19px'\n\tbold = 'true' \n\ttype = 'boardData'\n\n\n    lineHeight = '26'\n    numOfLines = '1'\n\n\n\n\n\n\t  value = 'rank'\n>\n</text>\n\n</pc><pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '20px'\n\n\tcolor = '#000000'\n\tbgColor = '#F7F7FB'\n\twidth = '36px'\n\theight = '36px'\n\ttype = 'icon'\n\tvalue = 'education-books-46'\n\tsize = '20px'\n\tcornerRadius = '18px'\n\ticonType = 'outline'\n/>\n</pc><pc \n\t\n>\n\t<text \n\n\tmarginLeft = '15px'\n\tcolor = '#000000'\n\tsize = '16px'\n\ttype = 'boardData'\n\n\n    lineHeight = '22'\n    numOfLines = '1'\n\n\n\n\n\n\t  value = 'groupedField'\n>\n</text>\n\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '10px'\n\tpaddingBottom = '10px'\n\n\t\twidth = '30%'\n\t\thAlign = 'right'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#000000'\n\tsize = '17px'\n\ttype = 'boardData'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n    lineHeight = '23'\n    numOfLines = '1'\n\n\n\n\n    borderColor = '#000000'\n    borderWidth = '0px'\n\n\t  value = 'rankAggregate'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</boardLayout>\n</board>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			Prevent_Full_Room_Allocat as "Prevent Full Room Allocation"
+			{
+				type =  form
+				form = Student
+
+				record event = on add
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Room.Current_Occupancy >= input.Room.Capacity)
+										{
+											alert "This room is already full!";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			Auto_Increase_Room_Occupa as "Auto Increase Room Occupancy"
+			{
+				type =  form
+				form = Student
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											roomId = input.Room;
+										roomRec = Room[ID == roomId];
+										newCount = roomRec.Current_Occupancy + 1;
+										roomRec.Current_Occupancy=newCount;
+										if(newCount >= roomRec.Capacity)
+										{
+											roomRec.Availability="Full";
+										}
+										else
+										{
+											roomRec.Availability="Available";
+										}
+						)
+					}
+				}
+
+			}
+			Paid as "Paid"
+			{
+				type =  form
+				form = Fee_Payment
+
+				record event = on add or edit
+
+				on user input of Payment_Date
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Payment_Date != null)
+										{
+											input.Status = "Paid";
+										}
+										else
+										{
+											input.Status = "Pending";
+										}
+						)
+					}
+				}
+
+			}
+			Amount_detection as "Amount detection"
+			{
+				type =  form
+				form = Fee_Payment
+
+				record event = on add
+
+				on user input of Student
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											studentRec = Student[ID == input.Student];
+										if(studentRec != null)
+										{
+											roomRec = Room[ID == studentRec.Room];
+											if(roomRec.Room_Type == "Single")
+											{
+												input.Amount = 85000;
+											}
+											else if(roomRec.Room_Type == "Double")
+											{
+												input.Amount = 75000;
+											}
+											else if(roomRec.Room_Type == "Triple")
+											{
+												input.Amount = 65000;
+											}
+										}
+										disable Amount;
+						)
+					}
+				}
+
+			}
+			Complaint_room as "Complaint room"
+			{
+				type =  form
+				form = Complaint
+
+				record event = on add or edit
+
+				on user input of Student_complaint
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											studentRec = Student[ID == input.Student_complaint];
+										if(studentRec != null)
+										{
+											Room = studentRec.Room;
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+		schedule
+		{
+			Fee_Remainder as "Fee Remainder"
+			{
+				type =  schedule
+				form = Fee_Payment[Status == "Pending"]
+				start = Payment_Date at "11:00:00"
+				end   = Payment_Date
+				frequency = monthly
+				time zone = "Asia/Kolkata"
+				on start
+				{
+					actions 
+					{
+					on load
+					(
+						records = Fee_Payment[Status == "Pending"];
+										for each  rec in records
+										{
+											studentRec = rec.Student;
+											sendmail
+											[
+												from :zoho.adminuserid
+												to :studentRec.Email
+												subject :"Hostel Fee Payment Reminder"
+												message :"Dear " + studentRec.Student_name + ",\n\nYour hostel fee payment is still pending. Please complete the payment as soon as possible.\n\nThank you."
+											]
+										}
+					)
+					}
+				}
+			}
+		}
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Complaint
+			{
+				label placement = top
+			}
+			form Fee_Payment
+			{
+				label placement = top
+			}
+			form Room
+			{
+				label placement = top
+			}
+			form Student
+			{
+				label placement = top
+			}
+		}
+		reports
+		{
+			report All_Students
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Student_id as "Student Id"
+								Student_name as "Student Name"
+								Department
+								Study_year as "Study Year"
+								Phone
+								Parent_Phone as "Parent Phone"
+								Address
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Student_id as "Student Id"
+								Student_name as "Student Name"
+								Department
+								Study_year as "Study Year"
+								Phone
+								Parent_Phone as "Parent Phone"
+								Address
+								Room
+								Email
+								Join_Date as "Join Date"
+								Hostel_Status as "Hostel Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Room
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Room_Number as "Room Number"
+								Room_Type as "Room Type"
+								Capacity
+								Current_Occupancy as "Current Occupancy"
+								Availability
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Room_Number as "Room Number"
+								Room_Type as "Room Type"
+								Capacity
+								Current_Occupancy as "Current Occupancy"
+								Availability
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Fee_Payments
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Student
+								Amount
+								Payment_Date as "Payment Date"
+								Payment_Mode as "Payment Mode"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Student
+								Amount
+								Payment_Date as "Payment Date"
+								Payment_Mode as "Payment Mode"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Complaints
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Student_complaint as "Student Complaint"
+								Description
+								Comp_Date as "Complaint Raise Date"
+								Status
+								Complaint_Type as "Complaint Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Student_complaint as "Student Complaint"
+								Description
+								Comp_Date as "Complaint Raise Date"
+								Status
+								Complaint_Type as "Complaint Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								Student_id as "Student Id"
+								Student_name as "Student Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Student_id as "Student Id"
+								Student_name as "Student Name"
+								Department
+								Study_year as "Study Year"
+								Email
+								Phone
+								Parent_Phone as "Parent Phone"
+								Address
+								Room
+								Join_Date as "Join Date"
+								Hostel_Status as "Hostel Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Students
+				{
+					displayname = "Students"
+					icon = "education-pencil-47"
+					form  Student
+					{
+						icon = "education-pencil-47"
+					}
+					report All_Students
+					{
+						icon = "tech-desktop"
+					}
+					report Details
+					{
+						icon = "education-pencil-47"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Room
+				{
+					displayname = "Room"
+					icon = "furniture-table"
+					form  Room
+					{
+						icon = "furniture-table"
+					}
+					report All_Room
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Fee_Payments
+				{
+					displayname = "Fee Payments"
+					icon = "shopping-credit-card-in"
+					form  Fee_Payment
+					{
+						icon = "shopping-receipt"
+					}
+					report All_Fee_Payments
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Complaints
+				{
+					displayname = "Complaints"
+					icon = "tech-headphones"
+					form  Complaint
+					{
+						icon = "tech-headphones"
+					}
+					report All_Complaints
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section DashBoard
+				{
+					displayname = "DashBoard"
+					icon = "ui-1-dashboard-half"
+					page DashBoard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			layout
+			{
+				theme = "theme_2"
+			}
+			font = "lato"
+			color options
+			{
+				color = "11"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Complaint
+			{
+				label placement = auto
+			}
+			form Fee_Payment
+			{
+				label placement = auto
+			}
+			form Room
+			{
+				label placement = auto
+			}
+			form Student
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = rose
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Complaint
+			{
+				label placement = auto
+			}
+			form Fee_Payment
+			{
+				label placement = auto
+			}
+			form Room
+			{
+				label placement = auto
+			}
+			form Student
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = rose
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
